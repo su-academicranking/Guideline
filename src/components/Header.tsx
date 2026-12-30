@@ -19,6 +19,7 @@ import {
   Clock,
   PhoneCall
 } from 'lucide-react';
+import { ChristmasLightsStrand, MiniSantaHat } from './ChristmasDecorations';
 
 interface HeaderProps {
   activeTab: 'home' | 'knowledge' | 'forms' | 'branches' | 'about';
@@ -35,6 +36,7 @@ interface HeaderProps {
   thisMonthVisits?: number;
   searchQuery: string;
   setSearchQuery: (q: string) => void;
+  christmasEnabled?: boolean;
 }
 
 const NAV_ITEMS = [
@@ -87,7 +89,8 @@ export const Header: React.FC<HeaderProps> = ({
   isRefreshing,
   lastUpdated,
   searchQuery,
-  setSearchQuery
+  setSearchQuery,
+  christmasEnabled = false
 }) => {
   const [sideMenuOpen, setSideMenuOpen] = useState(false);
 
@@ -116,6 +119,7 @@ export const Header: React.FC<HeaderProps> = ({
                     (e.target as HTMLElement).style.display = 'none';
                   }}
                 />
+                {christmasEnabled && <MiniSantaHat />}
               </div>
             </div>
 
@@ -152,6 +156,7 @@ export const Header: React.FC<HeaderProps> = ({
 
           </div>
         </div>
+        {christmasEnabled && <ChristmasLightsStrand />}
       </header>
 
       {/* Slide-Out Side Menu Drawer using createPortal for high z-index overlay */}

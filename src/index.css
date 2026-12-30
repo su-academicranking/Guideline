@@ -33,3 +33,44 @@
 .font-sarabun {
   font-family: 'Sarabun', sans-serif !important;
 }
+
+@keyframes xmas-twinkle-a {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.92); }
+}
+
+@keyframes xmas-twinkle-b {
+  0%, 100% { opacity: 0.5; transform: scale(0.92); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+
+@keyframes xmas-sway {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+
+.xmas-bulb-a {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: xmas-twinkle-a 2.6s ease-in-out infinite;
+}
+
+.xmas-bulb-b {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: xmas-twinkle-b 3.1s ease-in-out infinite;
+}
+
+.xmas-sway {
+  transform-origin: top center;
+  animation: xmas-sway 4.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-bulb-a,
+  .xmas-bulb-b,
+  .xmas-sway {
+    animation: none;
+  }
+}
+

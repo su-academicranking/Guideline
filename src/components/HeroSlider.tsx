@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { SliderItem, formatGoogleDriveImageUrl, getGoogleDriveImageCandidates } from '../types';
 import { ChevronLeft, ChevronRight, Sparkles, ArrowUpRight } from 'lucide-react';
+import { HeroChristmasOrnaments } from './ChristmasDecorations';
 
 interface HeroSliderProps {
   heroTitle: string;
@@ -13,6 +14,7 @@ interface HeroSliderProps {
   totalVisits: number;
   onExploreClick?: () => void;
   onFormsClick?: () => void;
+  christmasEnabled?: boolean;
 }
 
 // Default high-quality educational/academic fallback images matching EduFlex style
@@ -31,7 +33,8 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({
   branchesCount = 0,
   totalVisits = 0,
   onExploreClick,
-  onFormsClick
+  onFormsClick,
+  christmasEnabled = false
 }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
 
@@ -96,7 +99,12 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({
   };
 
   return (
-    <section className="relative bg-[#FAF9FE] pt-8 sm:pt-14 pb-12 sm:pb-16 overflow-hidden border-b border-slate-200/60">
+    <section className={`relative pt-8 sm:pt-14 pb-12 sm:pb-16 overflow-hidden border-b transition-colors duration-300 ${
+      christmasEnabled
+        ? 'bg-gradient-to-b from-[#F4FAF7] via-[#FAF9FE] to-[#FFF9F5] border-emerald-200/60'
+        : 'bg-[#FAF9FE] border-slate-200/60'
+    }`}>
+      {christmasEnabled && <HeroChristmasOrnaments />}
       
       {/* Decorative background stars / shapes (EduFlex Style) */}
       <div className="absolute top-12 left-1/2 -translate-x-1/2 w-full max-w-7xl h-full pointer-events-none opacity-40">

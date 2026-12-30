@@ -13,6 +13,7 @@ import { BookmarksModal } from './components/BookmarksModal';
 import { ContactFooter } from './components/ContactFooter';
 import { LoadingScreen } from './components/LoadingScreen';
 import { ScrollNavigation } from './components/ScrollNavigation';
+import { SnowfallOverlay, ChristmasToggleButton } from './components/ChristmasDecorations';
 import { 
   Loader2, 
   AlertCircle, 
@@ -83,6 +84,23 @@ export default function App() {
   });
 
   const [bookmarksModalOpen, setBookmarksModalOpen] = useState<boolean>(false);
+
+  // Christmas effect & decorations toggle state (persisted to localStorage)
+  const [christmasEnabled, setChristmasEnabled] = useState<boolean>(() => {
+    try {
+      const saved = localStorage.getItem('su_hr_christmas_effect');
+      if (saved === 'false') return false;
+      return true;
+    } catch {
+      return true;
+    }
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('su_hr_christmas_effect', String(christmasEnabled));
+    } catch {}
+  }, [christmasEnabled]);
 
   // Listen & Sync URL Parameter (?page=home, ?page=knowledge, ?page=forms, ?page=branches)
   useEffect(() => {
@@ -227,6 +245,7 @@ export default function App() {
         thisMonthVisits={data?.thisMonthVisits}
         searchQuery={searchQuery}
         setSearchQuery={setSearchQuery}
+        christmasEnabled={christmasEnabled}
       />
 
       {/* Loading Overlay State */}
@@ -282,6 +301,7 @@ export default function App() {
                     totalVisits={data?.totalVisits || 0}
                     onExploreClick={() => handleTabChange('knowledge')}
                     onFormsClick={() => handleTabChange('forms')}
+                    christmasEnabled={christmasEnabled}
                   />
 
                   {/* Home Navigation Hub Cards */}
@@ -494,6 +514,7 @@ export default function App() {
         totalVisits={data?.totalVisits || 0}
         thisMonthVisits={data?.thisMonthVisits || 0}
         logoUrl={data?.settings?.LogoURL}
+        christmasEnabled={christmasEnabled}
       />
 
       {/* Item Detail Modal */}
@@ -514,6 +535,13 @@ export default function App() {
         onRemoveBookmark={handleRemoveBookmark}
         onClearAll={handleClearBookmarks}
         onSelectItem={(item) => setSelectedItem(item)}
+      />
+
+      {/* Christmas Snowfall Effect & On/Off Toggle */}
+      <SnowfallOverlay enabled={christmasEnabled} />
+      <ChristmasToggleButton
+        enabled={christmasEnabled}
+        onToggle={() => setChristmasEnabled(prev => !prev)}
       />
 
       {/* Page Scroll Controls (Scroll Up / Scroll Down) */}

@@ -4,6 +4,7 @@ import {
   Building2, MapPin, Phone, PhoneCall, Mail, Globe, Eye, 
   ExternalLink as ExternalLinkIcon
 } from 'lucide-react';
+import { FooterChristmasGarland } from './ChristmasDecorations';
 
 interface ContactFooterProps {
   contact?: ContactInfo;
@@ -13,6 +14,7 @@ interface ContactFooterProps {
   totalVisits: number;
   thisMonthVisits: number;
   logoUrl?: string;
+  christmasEnabled?: boolean;
 }
 
 export const ContactFooter: React.FC<ContactFooterProps> = ({
@@ -22,12 +24,14 @@ export const ContactFooter: React.FC<ContactFooterProps> = ({
   subSiteName,
   totalVisits = 0,
   thisMonthVisits = 0,
-  logoUrl
+  logoUrl,
+  christmasEnabled = false
 }) => {
   const currentYearBE = new Date().getFullYear() + 543;
 
   return (
     <footer id="contact-footer" className="bg-white text-slate-700 pt-12 pb-8 border-t border-slate-200/80 mt-16 font-sarabun relative">
+      {christmasEnabled && <FooterChristmasGarland />}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         
         {/* Main Grid */}
